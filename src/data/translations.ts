@@ -195,7 +195,7 @@ export const translations: Record<'pt' | 'en', Translation> = {
       info: {
         title: 'Informações de Contato',
         email: 'contato@paixao.adv.br',
-        phone: '+55 (92) 94811-4406',
+        phone: '+55 (92) 98468-1214',
         address: 'Rua 24 de Maio, 220 - Centro, Manaus/AM - CEP 69010-080 (Edifício Rio Negro Center, sala 620)',
       },
     },
@@ -341,7 +341,7 @@ export const translations: Record<'pt' | 'en', Translation> = {
       info: {
         title: 'Contact Information',
         email: 'contato@paixao.adv.br',
-        phone: '+55 (92) 94811-4406',
+        phone: '+55 (92) 98468-1214',
         address: 'Rua 24 de Maio, 220 - Centro, Manaus/AM - CEP 69010-080 (Edifício Rio Negro Center, sala 620)',
       },
     },

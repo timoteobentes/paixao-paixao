@@ -9,6 +9,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { toast } from 'sonner';
+import { submitContactForm, type ContactFormData } from '../../lib/formApi';
 
 const formSchema = z.object({
   name: z.string().min(2, 'O nome deve ter pelo menos 2 caracteres'),
@@ -17,7 +18,7 @@ const formSchema = z.object({
   message: z.string().min(10, 'A mensagem deve ter pelo menos 10 caracteres'),
 });
 
-type FormData = z.infer<typeof formSchema>;
+type FormData = ContactFormData;
 
 export const ContactForm = () => {
   const { t } = useLanguage();
@@ -34,39 +35,13 @@ export const ContactForm = () => {
 
   const onSubmit = async (data: FormData) => {
     try {
-      // Usando Web3Forms com a variável de ambiente do Vite
-      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
-      
-      if (!accessKey) {
-        toast.error('Erro de configuração: Chave da API não encontrada.');
-        return;
-      }
+      await submitContactForm(data);
+      setIsSuccess(true);
+      toast.success('Mensagem enviada com sucesso! Entraremos em contato em breve.');
+      reset();
 
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          access_key: accessKey,
-          ...data,
-        }),
-      });
-
-      const result = await response.json();
-
-      if (result.success) {
-        setIsSuccess(true);
-        toast.success('Mensagem enviada com sucesso! Entraremos em contato em breve.');
-        reset();
-        
-        // Reset success animation after a few seconds
-        setTimeout(() => setIsSuccess(false), 5000);
-      } else {
-        toast.error('Ocorreu um erro ao enviar a mensagem. Tente novamente.');
-      }
-    } catch (error) {
+      setTimeout(() => setIsSuccess(false), 5000);
+    } catch {
       toast.error('Falha na conexão. Por favor, cheque sua internet e tente novamente.');
     }
   };

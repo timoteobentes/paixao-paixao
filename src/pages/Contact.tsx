@@ -25,7 +25,7 @@ const Contact = () => {
       icon: Phone,
       label: 'Telefone',
       value: t.contact.info.phone,
-      href: `tel:${t.contact.info.phone.replace(/\\D/g, '')}`,
+      href: `https://wa.me/${t.contact.info.phone.replace(/\D/g, '')}`,
     },
     {
       icon: MapPin,
