@@ -95,7 +95,7 @@ export const Header = () => {
         animate={{ y: 0 }}
         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         className={`mx-auto max-w-7xl rounded-2xl transition-all duration-500 ease-in-out pointer-events-auto ${
-          scrolled 
+          scrolled || mobileMenuOpen
             ? 'glass shadow-lg py-3' 
             : 'bg-transparent py-5'
         }`}
@@ -214,9 +214,9 @@ export const Header = () => {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:hidden overflow-hidden"
+              className="lg:hidden overflow-hidden bg-background/95 backdrop-blur-2xl border-t border-border/40"
             >
-              <div className="px-6 pb-6 pt-4 border-t border-border/30 mt-4 mx-4">
+              <div className="px-6 pb-6 pt-4 mt-4 mx-4">
                 <nav className="flex flex-col gap-5">
                   {navLinks.map((link, i) => (
                     <motion.a
