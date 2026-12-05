@@ -127,3 +127,5 @@ A saida fica em `dist/`.
 - O envio do formulario usa `mode: 'no-cors'` para evitar preflight de CORS com o Google Apps Script.
 - Por esse motivo, o frontend nao consegue ler a resposta do Apps Script no navegador; sucesso significa que a requisicao foi disparada sem erro local.
 - O link de WhatsApp na pagina de contato remove toda a mascara do telefone antes de montar a URL `wa.me`.
+
+Desenvolvido por Amadev
