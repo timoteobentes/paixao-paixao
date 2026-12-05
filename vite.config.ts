@@ -1,18 +1,14 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
-import path from "path";
-import { componentTagger } from "lovable-tagger";
+import path from 'node:path';
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  server: {
-    host: "::",
-    port: 8080,
-  },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  // "::" escuta em todos os endereços (localhost, 127.0.0.1 e a rede local), como no projeto antigo.
+  server: { host: '::', port: 8080 },
   resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
+    // "@/..." aponta para src/, para evitar caminhos como "../../../"
+    alias: { '@': path.resolve(import.meta.dirname, 'src') },
   },
-}));
+});

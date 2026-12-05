@@ -1,218 +1,196 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+/* ---------- Tema: cores, fontes e animações (viram classes do Tailwind) ---------- */
+@theme {
+  --color-ink: #14163a; /* títulos e texto forte */
+  --color-brand: #28166e; /* roxo da marca */
+  --color-link: #00468e; /* links e hover dos botões */
+  --color-sky: #0093dd; /* detalhes em azul claro */
+  --color-glow: #5ec2f2; /* azul claro sobre fundo escuro */
+  --color-body: #2c3252; /* texto corrido */
+  --color-muted: #5b6280; /* texto de apoio */
+  --color-tab: #6b7190; /* abas inativas */
+  --color-dim: #a9aecb; /* texto de apoio sobre fundo escuro */
+  --color-line: #e4e7ef; /* linhas divisórias */
+  --color-line-strong: #dde1ea;
+  --color-rule: #b9c0d3; /* traço do logo */
+  --color-mist: #f4f5f9; /* fundo das seções alternadas */
+  --color-address: #006db2; /* endereço do rodapé */
+  --color-field: #c5cedc; /* borda dos campos */
+  --color-error: #b42318;
 
-/* Design System - Paixão & Paixão Digital Law Firm */
+  --font-sans: 'Public Sans', system-ui, sans-serif;
+  --font-logo: 'Gelasio', Georgia, serif;
+  --font-display: 'Libre Caslon Display', Georgia, serif;
+  --font-serif: 'Libre Caslon Text', Georgia, serif;
 
-@layer base {
-  :root {
-    /* Light Mode - Clean, Elegant & Refined */
-    --background: 210 20% 98%;
-    --foreground: 222 47% 11%;
+  --animate-photo: photo-reveal 1.2s cubic-bezier(0.6, 0, 0.2, 1) both;
+  --animate-fade: fade-up 0.5s ease-out both;
+  --animate-page: page-in 0.6s ease-out both;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-
-    /* Legal Blue - Authority */
-    --primary: 221 83% 53%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 214 32% 91%;
-    --secondary-foreground: 222 47% 11%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    /* Vivid Cyan/Teal - Technology/Innovation */
-    --accent: 185 80% 40%;
-    --accent-foreground: 0 0% 100%;
-
-    /* Royal Purple - Premium Tech/Future */
-    --purple: 250 80% 65%;
-    --purple-foreground: 0 0% 100%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    /* Technological clean green for success indicators */
-    --success: 142 70% 45%;
-    --success-foreground: 0 0% 100%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221 83% 53%;
-
-    --radius: 0.75rem;
-
-    /* Custom Design Tokens - Light */
-    --glass-bg: 0 0% 100% / 0.6;
-    --glass-border: 214.3 31.8% 91.4% / 0.5;
-    --gradient-hero: linear-gradient(135deg, hsl(210 20% 98%) 0%, hsl(214 32% 91%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(221 83% 53%) 0%, hsl(250 80% 65%) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 40% 98%) 100%);
+  /* Foto aparece de baixo para cima, como uma cortina */
+  @keyframes photo-reveal {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
   }
-
-  .dark {
-    /* Dark Mode - Deep, Sophisticated, Almost Absolute Black with Blue Tint */
-    --background: 222 47% 5%;
-    --foreground: 210 40% 98%;
-
-    --card: 222 40% 8%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222 40% 8%;
-    --popover-foreground: 210 40% 98%;
-
-    /* Deep Vibrant Blue */
-    --primary: 217 90% 60%;
-    --primary-foreground: 222 47% 11%;
-
-    --secondary: 217 32% 17%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217 32% 17%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    /* Vivid Cyan */
-    --accent: 185 80% 50%;
-    --accent-foreground: 222 47% 11%;
-
-    /* Electric Purple */
-    --purple: 250 80% 70%;
-    --purple-foreground: 222 47% 11%;
-
-    --destructive: 0 62.8% 50.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    /* Clean Tech Green */
-    --success: 142 70% 45%;
-    --success-foreground: 222 47% 11%;
-
-    --border: 217 32% 17%;
-    --input: 217 32% 17%;
-    --ring: 250 80% 70%;
-
-    /* Custom Design Tokens - Dark */
-    --glass-bg: 222 40% 8% / 0.5;
-    --glass-border: 217 32% 17% / 0.6;
-    --gradient-hero: linear-gradient(135deg, hsl(222 47% 5%) 0%, hsl(222 47% 10%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(217 90% 60%) 0%, hsl(250 80% 70%) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(222 40% 9%) 0%, hsl(222 47% 5%) 100%);
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
 
+/* ---------- Base ---------- */
 @layer base {
-  * {
-    @apply border-border;
+  html {
+    -webkit-font-smoothing: antialiased;
   }
-
   body {
-    @apply bg-background text-foreground font-sans antialiased;
-    /* Ultra-smooth background transition on theme change */
-    transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    @apply bg-white font-sans text-[17px] leading-[1.6] text-ink;
   }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    /* Exige a Serif para títulos garantindo presença e solidez jurídica */
-    @apply font-serif tracking-tight text-foreground;
+  /* Ao pular para uma seção, ela não fica escondida atrás do cabeçalho fixo */
+  [id] {
+    scroll-margin-top: 104px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 3px;
+  }
+  ::selection {
+    @apply bg-brand text-white;
   }
 }
 
-@layer components {
+/* ---------- Peças de layout reutilizadas ---------- */
 
-  /* Premium Glassmorphism */
-  .glass {
-    @apply bg-[hsl(var(--glass-bg))] backdrop-blur-2xl border border-[hsl(var(--glass-border))];
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+/* Largura máxima do conteúdo, com respiro nas laterais */
+@utility site-wrap {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4.5vw, 64px);
+}
+
+/* Grade de 12 colunas do design */
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+@utility section-y {
+  padding-block: clamp(88px, 10vw, 144px);
+}
+
+/* Título das seções da página inicial */
+@utility text-section {
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 1.6rem + 2vw, 3.3rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+/* Título do topo das páginas internas */
+@utility text-page {
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 1.6rem + 2.8vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Botões e links ---------- */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 20px;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+@utility btn-primary {
+  background: var(--color-brand);
+  color: #fff;
+  &:hover {
+    background: var(--color-link);
+  }
+}
+
+@utility btn-light {
+  background: #fff;
+  color: var(--color-brand);
+  &:hover {
+    background: #eef1f8;
+  }
+}
+
+/* Link azul com sublinhado fino que escurece no hover */
+@utility link-line {
+  color: var(--color-link);
+  font-weight: 500;
+  border-bottom: 1px solid rgb(0 70 142 / 0.3);
+  transition: border-color 0.2s;
+  &:hover {
+    border-bottom-color: currentColor;
+  }
+}
+
+/* Sublinhado elegante para títulos em hover (usado com group-hover) */
+@utility underline-title {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+/* ---------- Efeitos de rolagem ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 
-  /* Elegant Glows - Reduced opacity for subtle, premium vibe */
-  .glow-primary {
-    box-shadow: 0 0 40px -10px hsl(var(--primary) / 0.35);
-  }
-
-  .glow-purple {
-    box-shadow: 0 0 40px -10px hsl(var(--purple) / 0.35);
-  }
-
-  .glow-accent {
-    box-shadow: 0 0 40px -10px hsl(var(--accent) / 0.35);
-  }
-
-  .glow-success {
-    box-shadow: 0 0 40px -10px hsl(var(--success) / 0.35);
-  }
-
-  /* Advanced border glow - sleek and subtle */
-  .glow-border {
-    position: relative;
-    border-radius: inherit;
-  }
-
-  .glow-border::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: var(--gradient-accent);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+  /* Elementos com data-reveal entram suavemente quando aparecem na tela */
+  [data-reveal] {
     opacity: 0;
-    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: -1;
+    translate: 0 28px;
+    transition:
+      opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+      translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
   }
-
-  .glow-border:hover::before {
+  [data-reveal].is-visible {
     opacity: 1;
-  }
-
-  /* Typography utilities */
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-accent);
-  }
-
-  .text-gradient-primary {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
-  }
-
-  .hero-gradient {
-    background: var(--gradient-hero);
-  }
-
-  .card-gradient {
-    background: var(--gradient-card);
+    translate: 0 0;
   }
 }
 
-@layer utilities {
-  @keyframes float {
-
-    0%,
-    100% {
-      transform: translateY(0px);
-    }
-
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
+/* Quem pediu "reduzir movimento" no sistema vê tudo parado */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

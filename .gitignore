@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 .env
+# Gerados pelo build
+*.tsbuildinfo
+vite.config.ts.timestamp-*
