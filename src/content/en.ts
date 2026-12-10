@@ -249,8 +249,6 @@ export const en: SiteContent = {
   publications: {
     title: 'Publications',
     subtitle: 'Articles by the team on Law, technology and the development of the Amazon.',
-    quote: '“From the standing forest, natural capital, as Bertha Becker states, has more value.”',
-    quoteSource: 'Dr. Rafael Veiga Paixão, in “Bioeconomy Productive Chain (CPB)”, 2019',
     seeAll: 'All publications',
     read: 'Read article',
     categories: { todas: 'All', artigos: 'Articles', noticias: 'News', eventos: 'Events', midia: 'In the media' },

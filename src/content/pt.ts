@@ -249,8 +249,6 @@ export const pt: SiteContent = {
   publications: {
     title: 'Publicações',
     subtitle: 'Artigos da equipe sobre Direito, tecnologia e o desenvolvimento da Amazônia.',
-    quote: '“Da floresta em pé, o capital natural, como afirma Bertha Becker, tem mais valor.”',
-    quoteSource: 'Dr. Rafael Veiga Paixão, em “Cadeia Produtiva da Bioeconomia (CPB)”, 2019',
     seeAll: 'Todas as publicações',
     read: 'Ler artigo',
     categories: { todas: 'Todas', artigos: 'Artigos', noticias: 'Notícias', eventos: 'Eventos', midia: 'Na mídia' },

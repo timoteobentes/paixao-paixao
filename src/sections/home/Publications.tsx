@@ -6,7 +6,7 @@ import { useLanguage } from '@/i18n/languageContext';
 import { formatMonth } from '@/lib/format';
 import { ROUTES } from '@/lib/routes';
 
-/** "Publicações": uma citação em destaque e os artigos mais recentes. */
+/** "Publicações": os artigos mais recentes. */
 export function Publications() {
   const { t, language } = useLanguage();
 
@@ -16,16 +16,7 @@ export function Publications() {
         <SectionIntro id="publications-title" title={t.publications.title} subtitle={t.publications.subtitle} />
 
         <div className="col-span-12 lg:col-span-7 lg:col-start-6">
-          <Reveal>
-            <blockquote className="m-0">
-              <p className="m-0 font-serif text-[clamp(1.6rem,1.2rem+1.5vw,2.4rem)] leading-[1.25] text-balance text-brand italic">
-                {t.publications.quote}
-              </p>
-              <footer className="mt-5 text-[15px] text-muted">{t.publications.quoteSource}</footer>
-            </blockquote>
-          </Reveal>
-
-          <div className="mt-14 border-b border-line-strong">
+          <div className="border-b border-line-strong">
             {posts.slice(0, 3).map((post, index) => (
               <Reveal key={post.slug} delay={index * 100}>
                 <Link

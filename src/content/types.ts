@@ -92,8 +92,6 @@ export interface SiteContent {
   publications: {
     title: string;
     subtitle: string;
-    quote: string;
-    quoteSource: string;
     seeAll: string;
     read: string;
     categories: Record<'todas' | PostCategory, string>;
